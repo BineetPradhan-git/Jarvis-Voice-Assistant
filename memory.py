@@ -35,7 +35,7 @@ while True:
         engine.runAndWait()
         break
     if "hello" in text.lower():
-        speak("Hello how are you?")
+        speak("Hello I am your JARVIS assistant.")
         command_found = True
     if "calculator" in text.lower():
         speak("Opening calculator")
