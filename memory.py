@@ -1,5 +1,6 @@
 import pyttsx3
 import speech_recognition as sr
+import os
 
 engine = pyttsx3.init()
 def speak(text):
@@ -19,10 +20,30 @@ while True:
         text = recognizer.recognize_google(audio)
         print("You said:",text)
     except sr.UnknownValueError:
+        print("Sorry, I couldnot understand")
         speak("Sorry, I couldnot understand")
+        continue
     except sr.RequestError:
+        print("Low internet connecticity")
         speak("Low internet connecticity")
+        continue
 
-if 
+    command_found = False
+    if "exit" in text.lower():
+        print("Exit command detected")
+        speak("Goodbye!")
+        engine.runAndWait()
+        break
+    if "hello" in text.lower():
+        speak("Hello how are you?")
+        command_found = True
+    if "calculator" in text.lower():
+        speak("Opening calculator")
+        os.startfile("calc.exe")
+        command_found = True
+
+    if not command_found:
+        print("No command matched!")
+        speak("Sorry I don't understand that command")
 
         
